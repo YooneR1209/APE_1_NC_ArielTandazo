@@ -1,0 +1,62 @@
+// APE 01 - Operaciones Bitwise (versión básica)
+
+const int LED_PIN = 13;
+
+// Variables de diferentes tipos
+byte estadoLed = 0;
+int contador = 0;
+long numeroLargo = 1000;
+float numeroDecimal = 3.14;
+bool encendido = false;
+
+void setup() {
+
+  pinMode(LED_PIN, OUTPUT);
+  Serial.begin(9600);
+
+  byte a = 5; // 00000101
+  byte b = 3; // 00000011
+
+  Serial.println("Resultados Bitwise:");
+
+  // AND
+Serial.print("AND: ");
+Serial.println(a & b, BIN);
+
+// OR
+Serial.print("OR: ");
+Serial.println(a | b, BIN);
+
+// XOR
+Serial.print("XOR: ");
+Serial.println(a ^ b, BIN);
+
+// NOT
+Serial.print("NOT de a: ");
+Serial.println(~a, BIN);
+
+// SHIFT
+Serial.print("Shift izquierdo: ");
+Serial.println(1 << 2, BIN);
+
+  // Encender bit usando OR
+  estadoLed = estadoLed | 1;
+}
+
+void loop() {
+
+  // Alternar LED usando XOR
+  estadoLed = estadoLed ^ 1;
+
+  // Verificar estado con AND
+  if ((estadoLed & 1) == 1) {
+    digitalWrite(LED_PIN, HIGH);
+    encendido = true;
+  }
+  else {
+    digitalWrite(LED_PIN, LOW);
+    encendido = false;
+  }
+
+  delay(500);
+}
